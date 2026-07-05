@@ -1,21 +1,21 @@
-function ItemCard({ juego, onSelect }) {
+function ItemCard({ juego, onSelect, isSelected }) {
   return (
     <div className="col-md-4 mb-4">
-      <div className="card h-100">
+      <div className={`card h-100 ${isSelected ? 'border-primary border-2' : ''}`}>
         <img 
           src={juego.imagen} 
           className="card-img-top" 
           alt={juego.nombre}
         />
-        <div className="card-body">
+        <div className="card-body d-flex flex-column">
           <h5 className="card-title">{juego.nombre}</h5>
           <p className="card-text">{juego.descripcion}</p>
         
           <button 
-            className="btn btn-primary w-100"
+            className={`btn w-100 mt-auto ${isSelected ? 'btn-danger' : 'btn-primary'}`}
             onClick={() => onSelect(juego)}
           >
-            Más información
+            {isSelected ? 'Menos información' : 'Más información'}
           </button>
         </div>
       </div>

@@ -36,7 +36,7 @@ const juegos = [
   }
 ]
 
-function ListaItems({ onSelect }) {
+function ListaItems({ onSelect, itemSeleccionado}) {
   return (
     <section className="container my-4">
       <h2 className="text-center mb-4">Juegos Destacados</h2>
@@ -46,6 +46,7 @@ function ListaItems({ onSelect }) {
             key={juego.id} 
             juego={juego} 
             onSelect={onSelect}
+            isSelected={itemSeleccionado?.id === juego.id} // Para indicar si esta seleccionado ya el juego
           />
         ))}
       </div>
