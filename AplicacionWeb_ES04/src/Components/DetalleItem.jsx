@@ -28,4 +28,4 @@ function DetalleItem({ item }) {
   )
 }
 
-export default DetalleItem
+export default DetalleItem;

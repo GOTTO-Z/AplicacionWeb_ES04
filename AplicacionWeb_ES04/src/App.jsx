@@ -14,15 +14,11 @@ function App() {
     }
   }, [])
 
-    // Nuevo cambio en la selector de items (Mostrar y ocultar)
   const seleccionarItem = (item) => {
-    // Si el item ya está seleccionado lo ocultamos
     if (itemSeleccionado && itemSeleccionado.id === item.id) {
       setItemSeleccionado(null)
-      localStorage.removeItem('itemSeleccionado') // Eliminamos del storage
-    } 
-    // Si no está seleccionado → lo mostramos
-    else {
+      localStorage.removeItem('itemSeleccionado')
+    } else {
       setItemSeleccionado(item)
       localStorage.setItem('itemSeleccionado', JSON.stringify(item))
     }
@@ -31,8 +27,10 @@ function App() {
   return (
     <div>
       <Header />
-      <ListaItems onSelect={seleccionarItem} 
-      itemSeleccionado={itemSeleccionado}/>
+      <ListaItems 
+        onSelect={seleccionarItem} 
+        itemSeleccionado={itemSeleccionado}
+      />
       {itemSeleccionado && <DetalleItem item={itemSeleccionado} />}
       <Footer />
     </div>

@@ -15,7 +15,7 @@ function ItemCard({ juego, onSelect, isSelected }) {
             className={`btn w-100 mt-auto ${isSelected ? 'btn-danger' : 'btn-primary'}`}
             onClick={() => onSelect(juego)}
           >
-            {isSelected ? 'Menos información' : 'Más información'}
+            {isSelected ? 'Ocultar información' : 'Más información'}
           </button>
         </div>
       </div>
